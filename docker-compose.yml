@@ -1,0 +1,17 @@
+services:
+  faunet-service:
+    build: .
+    image: faunet-service:1.0
+    ports:
+      - "${PORT:-8000}:8000"
+    environment:
+      WEIGHTS_DIR: /service/app/model/weights
+      DEFAULT_MODEL: ${DEFAULT_MODEL:-fau_resnet34}
+      DEVICE: ${DEVICE:-cpu}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-20}
+      ENABLE_UI: ${ENABLE_UI:-true}
+    volumes:
+      # The trained weights stay outside the image and are mounted read-only.
+      - ./app/model/weights:/service/app/model/weights:ro
+    restart: "no"
